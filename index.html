@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>3D Fluid Simulator</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: #0d0f12;
+      touch-action: none;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #f5f5f5;
+    }
+    #app {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      background: #0d0f12;
+    }
+    canvas {
+      display: block;
+    }
+    .ui-overlay {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      right: 10px;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+    .ui-left, .ui-right {
+      display: flex;
+      gap: 8px;
+      pointer-events: auto;
+    }
+    .ui-button {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(15,17,20,0.9);
+      color: #f5f5f5;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      backdrop-filter: blur(10px);
+    }
+    .ui-button strong {
+      font-weight: 600;
+    }
+    .ui-button-toggle {
+      background: #f5f5f5;
+      color: #101217;
+      border-color: transparent;
+      font-weight: 600;
+    }
+    .ui-select {
+      padding: 6px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(15,17,20,0.9);
+      color: #f5f5f5;
+      font-size: 13px;
+      backdrop-filter: blur(10px);
+    }
+    .ui-label {
+      font-size: 12px;
+      opacity: 0.8;
+    }
+    .ui-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    #joystick-container {
+      position: absolute;
+      left: 12px;
+      bottom: 14px;
+      width: 120px;
+      height: 120px;
+      touch-action: none;
+      pointer-events: auto;
+    }
+
+    @media (min-width: 768px) {
+      #joystick-container {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div class="ui-overlay">
+    <div class="ui-left">
+      <button id="pauseToggle" class="ui-button ui-button-toggle">
+        <strong>Start</strong>
+      </button>
+      <button id="addMaterial" class="ui-button">
+        <span class="ui-label">Add</span>
+        <strong>+ Fluid</strong>
+      </button>
+    </div>
+    <div class="ui-right">
+      <div class="ui-group">
+        <span class="ui-label">Material</span>
+        <select id="materialSelect" class="ui-select">
+          <option value="water">Water</option>
+          <option value="lava">Lava</option>
+          <option value="smoke">Smoke</option>
+        </select>
+      </div>
+    </div>
+  </div>
+  <div id="joystick-container"></div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://esm.sh/three@0.161.0",
+        "three/addons/controls/OrbitControls.js": "https://esm.sh/three@0.161.0/examples/jsm/controls/OrbitControls.js",
+        "nipplejs": "https://esm.sh/nipplejs@0.10.1"
+      }
+    }
+  </script>
+
+  <script type="module" src="./main.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
